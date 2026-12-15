@@ -4,7 +4,7 @@ function SearchInput() {
   return (
     <div className="relative basis-2/3">
       <Search
-        className="absolute left-3 top-1/2 
+        className="absolute left-3 top-6 
                          -translate-y-1/2 w-5 h-5 
                          text-gray-400"
       />
