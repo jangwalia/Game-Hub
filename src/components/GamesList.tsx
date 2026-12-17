@@ -1,6 +1,7 @@
 import { useState } from "react";
 import useGames from "../hooks/useGames";
 import GameCard from "./GameCard";
+import LoadingSkeleton from "./LoadingSkeleton";
 
 function GamesList() {
   const [page, setPage] = useState(1);
@@ -10,18 +11,17 @@ function GamesList() {
     <>
       {error && <p className="text-red-500">{error}</p>}
 
-      {loading && <p>Loading games...</p>}
-
       <div
         className="grid grid-cols-1 sm:grid-cols-2
                    lg:grid-cols-3 xl:grid-cols-4 gap-6"
       >
-        {gameData.map((game) => (
-          <GameCard key={game.id} game={game} />
-        ))}
+        {loading
+          ? Array.from({ length: 20 }, (_, index) => (
+              <LoadingSkeleton key={index} />
+            ))
+          : gameData.map((game) => <GameCard key={game.id} game={game} />)}
       </div>
 
-      {/* Pagination */}
       <div className="flex justify-center items-center gap-4 my-6">
         <button
           disabled={page === 1 || loading}
