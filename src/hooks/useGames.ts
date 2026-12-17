@@ -3,25 +3,37 @@ import apiClient from "../services/api-client";
 import type { Game, GameListResponse } from "../types/gameListType";
 import { CanceledError } from "axios";
 
-function useGames() {
+function useGames(pageNumber: number) {
   const [gameData, setGameData] = useState<Game[]>([]);
   const [error, setError] = useState();
   const [loading, setLoading] = useState(false);
+  const [totalCount, setTotalCount] = useState(0);
+
+  const PAGE_SIZE = 20;
   useEffect(() => {
     setLoading(true);
     const controller = new AbortController();
     apiClient
-      .get<GameListResponse>("/games", { signal: controller.signal })
+      .get<GameListResponse>("/games", {
+        signal: controller.signal,
+        params: {
+          page: pageNumber,
+          page_size: PAGE_SIZE,
+        },
+      })
       .then((res) => {
         setGameData(res.data.results);
+        setTotalCount(res.data.count);
         setLoading(false);
       })
       .catch((err) => {
         if (err instanceof CanceledError) return;
         setError(err.message);
       });
-  }, []);
-  return { gameData, error, loading };
+  }, [pageNumber]);
+
+  const totalPages = Math.ceil(totalCount / 20);
+  return { gameData, error, loading, totalPages };
 }
 
 export default useGames;
