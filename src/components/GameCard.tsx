@@ -14,14 +14,12 @@ function GameCard({ game }: GameCardProps) {
                     shadow-md cursor-pointer transition-all
                     duration-300 hover:shadow-xl hover:-translate-y-1"
     >
-      {/* Game Image */}
       <img
         src={game.background_image || defaultImage}
         alt={game.name}
         className="w-full aspect-video object-cover"
       />
 
-      {/* Card Content */}
       <div className="p-4 space-y-3">
         {/* Platforms and Metacritic */}
         <div className="flex items-center justify-between gap-2">
@@ -40,10 +38,8 @@ function GameCard({ game }: GameCardProps) {
           </span>
         </div>
 
-        {/* Game Name */}
         <h2 className="text-xl font-bold">{game.name}</h2>
 
-        {/* Genres */}
         <div className="flex flex-wrap gap-2">
           {game.genres?.map((genre) => (
             <span
@@ -56,7 +52,6 @@ function GameCard({ game }: GameCardProps) {
           ))}
         </div>
 
-        {/* Rating */}
         <div className="flex items-center gap-2 text-sm">
           <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
           <span>{game.rating} / 5</span>
