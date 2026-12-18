@@ -8,7 +8,7 @@ function GamesList() {
   const { gameData, error, loading, totalPages } = useGames(page);
 
   return (
-    <>
+    <div className="w-60%">
       {error && <p className="text-red-500">{error}</p>}
 
       <div
@@ -47,7 +47,7 @@ function GamesList() {
           Next
         </button>
       </div>
-    </>
+    </div>
   );
 }
 

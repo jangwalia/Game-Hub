@@ -1,5 +1,7 @@
 export interface Genre {
+  id: number;
   name: string;
+  image_background: string;
 }
 
 export interface Platform {
@@ -19,4 +21,9 @@ export interface Game {
 export interface GameListResponse {
   count: number;
   results: Game[];
+}
+
+export interface GenereListResponse {
+  count: number;
+  results: Genre[];
 }

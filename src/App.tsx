@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import GamesList from "./components/GamesList";
+import GenreList from "./components/GenreList";
 function App() {
   const [isDark, setIsDark] = useState(true);
   useEffect(() => {
@@ -9,7 +10,8 @@ function App() {
   return (
     <>
       <Navbar dark={isDark} toggleTheme={() => setIsDark((prev) => !prev)} />
-      <main>
+      <main className="flex flex-row justify-between">
+        <GenreList />
         <GamesList />
       </main>
     </>

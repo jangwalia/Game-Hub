@@ -9,7 +9,7 @@ interface GameCardProps {
 function GameCard({ game }: GameCardProps) {
   return (
     <div
-      className="bg-card text-foreground rounded-xl
+      className="w-full max-w-[280px] bg-card text-foreground rounded-xl
                     overflow-hidden border border-border
                     shadow-md cursor-pointer transition-all
                     duration-300 hover:shadow-xl hover:-translate-y-1"

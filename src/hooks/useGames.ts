@@ -28,6 +28,7 @@ function useGames(pageNumber: number) {
       })
       .catch((err) => {
         if (err instanceof CanceledError) return;
+        setLoading(false);
         setError(err.message);
       });
   }, [pageNumber]);
