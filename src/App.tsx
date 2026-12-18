@@ -10,7 +10,7 @@ function App() {
   return (
     <>
       <Navbar dark={isDark} toggleTheme={() => setIsDark((prev) => !prev)} />
-      <main className="flex flex-row justify-between">
+      <main className="flex p-4 flex-row justify-between">
         <GenreList />
         <GamesList />
       </main>

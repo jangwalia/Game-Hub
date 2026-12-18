@@ -8,11 +8,11 @@ function GamesList() {
   const { gameData, error, loading, totalPages } = useGames(page);
 
   return (
-    <div className="w-60%">
+    <div>
       {error && <p className="text-red-500">{error}</p>}
-
+      <h1 className="text-4xl">Games</h1>
       <div
-        className="grid grid-cols-1 sm:grid-cols-2
+        className="w-60% mt-4 grid grid-cols-1 sm:grid-cols-2
                    lg:grid-cols-3 xl:grid-cols-4 gap-6"
       >
         {loading

@@ -2,7 +2,7 @@ function LoadingSkeleton() {
   return (
     <div
       aria-hidden="true"
-      className="bg-card border border-border rounded-xl
+      className="w-64 bg-card border border-border rounded-xl
                  overflow-hidden animate-pulse shadow-md"
     >
       <div className="w-full aspect-video bg-gray-300 dark:bg-gray-700" />
