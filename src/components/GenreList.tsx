@@ -2,7 +2,12 @@ import useGenre from "../hooks/useGenre";
 import GenreListCard from "./GenreListCard";
 import GenreSkeleton from "./GenreSkeleton";
 
-function GenreList() {
+interface GenreListProps {
+  selectedGenre: number | null;
+  onSelectedGenre: (genreId: number | null) => void;
+}
+
+function GenreList({ selectedGenre, onSelectedGenre }: GenreListProps) {
   const { genreData, error, loading } = useGenre();
   return (
     <div className="w-35%">
@@ -13,7 +18,14 @@ function GenreList() {
           ? Array.from({ length: 10 }, (_, index) => (
               <GenreSkeleton key={index} />
             ))
-          : genreData.map((genre) => <GenreListCard genre={genre} />)}
+          : genreData.map((genre) => (
+              <GenreListCard
+                key={genre.id}
+                genre={genre}
+                isSelected={selectedGenre === genre.id}
+                onSelect={() => onSelectedGenre(genre.id)}
+              />
+            ))}
       </div>
     </div>
   );

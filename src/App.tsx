@@ -7,12 +7,16 @@ function App() {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
   }, [isDark]);
+  const [selectedGenre, setSelectedGenre] = useState<number | null>(null);
   return (
     <>
       <Navbar dark={isDark} toggleTheme={() => setIsDark((prev) => !prev)} />
       <main className="flex p-4 flex-row justify-between">
-        <GenreList />
-        <GamesList />
+        <GenreList
+          selectedGenre={selectedGenre}
+          onSelectedGenre={setSelectedGenre}
+        />
+        <GamesList selectedGenre={selectedGenre} />
       </main>
     </>
   );

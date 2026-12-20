@@ -3,9 +3,16 @@ import useGames from "../hooks/useGames";
 import GameCard from "./GameCard";
 import LoadingSkeleton from "./LoadingSkeleton";
 
-function GamesList() {
+interface GameListProps {
+  selectedGenre: number | null;
+}
+
+function GamesList({ selectedGenre }: GameListProps) {
   const [page, setPage] = useState(1);
-  const { gameData, error, loading, totalPages } = useGames(page);
+  const { gameData, error, loading, totalPages } = useGames(
+    page,
+    selectedGenre,
+  );
 
   return (
     <div>
