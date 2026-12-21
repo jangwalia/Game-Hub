@@ -5,9 +5,14 @@ import GenreSkeleton from "./GenreSkeleton";
 interface GenreListProps {
   selectedGenre: number | null;
   onSelectedGenre: (genreId: number | null) => void;
+  resetPage: (id: number) => void;
 }
 
-function GenreList({ selectedGenre, onSelectedGenre }: GenreListProps) {
+function GenreList({
+  selectedGenre,
+  onSelectedGenre,
+  resetPage,
+}: GenreListProps) {
   const { genreData, error, loading } = useGenre();
   return (
     <div className="w-35%">
@@ -20,6 +25,7 @@ function GenreList({ selectedGenre, onSelectedGenre }: GenreListProps) {
             ))
           : genreData.map((genre) => (
               <GenreListCard
+                resetPage={resetPage}
                 key={genre.id}
                 genre={genre}
                 isSelected={selectedGenre === genre.id}

@@ -8,7 +8,6 @@ function useGames(pageNumber: number, genreId: number | null) {
   const [error, setError] = useState();
   const [loading, setLoading] = useState(false);
   const [totalCount, setTotalCount] = useState(0);
-  console.log(genreId, "id");
   const PAGE_SIZE = 20;
   useEffect(() => {
     setLoading(true);

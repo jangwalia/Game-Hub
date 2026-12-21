@@ -1,14 +1,14 @@
-import { useState } from "react";
 import useGames from "../hooks/useGames";
 import GameCard from "./GameCard";
 import LoadingSkeleton from "./LoadingSkeleton";
 
 interface GameListProps {
   selectedGenre: number | null;
+  page: number;
+  onSelectPage: (page: number) => void;
 }
 
-function GamesList({ selectedGenre }: GameListProps) {
-  const [page, setPage] = useState(1);
+function GamesList({ selectedGenre, page, onSelectPage }: GameListProps) {
   const { gameData, error, loading, totalPages } = useGames(
     page,
     selectedGenre,
@@ -32,7 +32,7 @@ function GamesList({ selectedGenre }: GameListProps) {
       <div className="flex justify-center items-center gap-4 my-6">
         <button
           disabled={page === 1 || loading}
-          onClick={() => setPage((prev) => prev - 1)}
+          onClick={() => onSelectPage(page - 1)}
           className="bg-card border border-border rounded-lg
                      px-4 py-2 cursor-pointer
                      disabled:opacity-40 disabled:cursor-not-allowed"
@@ -46,7 +46,7 @@ function GamesList({ selectedGenre }: GameListProps) {
 
         <button
           disabled={page >= totalPages || loading}
-          onClick={() => setPage((prev) => prev + 1)}
+          onClick={() => onSelectPage(page + 1)}
           className="bg-card border border-border rounded-lg
                      px-4 py-2 cursor-pointer
                      disabled:opacity-40 disabled:cursor-not-allowed"
