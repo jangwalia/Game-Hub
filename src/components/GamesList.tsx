@@ -3,15 +3,22 @@ import GameCard from "./GameCard";
 import LoadingSkeleton from "./LoadingSkeleton";
 
 interface GameListProps {
+  selectedPlatform: number | null;
   selectedGenre: number | null;
   page: number;
   onSelectPage: (page: number) => void;
 }
 
-function GamesList({ selectedGenre, page, onSelectPage }: GameListProps) {
+function GamesList({
+  selectedGenre,
+  page,
+  onSelectPage,
+  selectedPlatform,
+}: GameListProps) {
   const { gameData, error, loading, totalPages } = useGames(
     page,
     selectedGenre,
+    selectedPlatform,
   );
 
   return (

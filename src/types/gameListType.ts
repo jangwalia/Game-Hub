@@ -27,3 +27,15 @@ export interface GenereListResponse {
   count: number;
   results: Genre[];
 }
+export interface Platform {
+  id: number;
+  name: string;
+  slug: string;
+}
+
+export interface PlatformListResponse {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: Platform[];
+}

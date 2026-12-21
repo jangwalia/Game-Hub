@@ -3,7 +3,11 @@ import apiClient from "../services/api-client";
 import type { Game, GameListResponse } from "../types/gameListType";
 import { CanceledError } from "axios";
 
-function useGames(pageNumber: number, genreId: number | null) {
+function useGames(
+  pageNumber: number,
+  genreId: number | null,
+  platformId: number | null,
+) {
   const [gameData, setGameData] = useState<Game[]>([]);
   const [error, setError] = useState();
   const [loading, setLoading] = useState(false);
@@ -19,6 +23,7 @@ function useGames(pageNumber: number, genreId: number | null) {
           page: pageNumber,
           page_size: PAGE_SIZE,
           genres: genreId ?? undefined,
+          parent_platforms: platformId,
         },
       })
       .then((res) => {
@@ -31,7 +36,7 @@ function useGames(pageNumber: number, genreId: number | null) {
         setLoading(false);
         setError(err.message);
       });
-  }, [pageNumber, genreId]);
+  }, [pageNumber, genreId, platformId]);
 
   const totalPages = Math.ceil(totalCount / 20);
   return { gameData, error, loading, totalPages };
