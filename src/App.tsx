@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import GamesList from "./components/GamesList";
 import GenreList from "./components/GenreList";
 import PlatformSelector from "./components/PlatformSelect";
+import SortGames from "./components/SortGames";
 function App() {
   const [isDark, setIsDark] = useState(true);
   const [page, setPage] = useState(1);
@@ -11,6 +12,7 @@ function App() {
   }, [isDark]);
   const [selectedGenre, setSelectedGenre] = useState<number | null>(null);
   const [selectedPlatform, setSelectedPlatform] = useState<number | null>(null);
+  const [selectedSort, setSelectSort] = useState("");
   const handleGenreSelect = (id: number) => {
     setSelectedGenre(id);
     setPage(1);
@@ -26,15 +28,22 @@ function App() {
           onSelectedGenre={setSelectedGenre}
         />
         <div>
-          <PlatformSelector
-            selectedPlatform={selectedPlatform}
-            onPlatformChange={setSelectedPlatform}
-          />
+          <div className="flex flex-row gap-4">
+            <PlatformSelector
+              selectedPlatform={selectedPlatform}
+              onPlatformChange={setSelectedPlatform}
+            />
+            <SortGames
+              selectedSort={selectedSort}
+              onSortChange={setSelectSort}
+            />
+          </div>
           <GamesList
             selectedPlatform={selectedPlatform}
             page={page}
             onSelectPage={setPage}
             selectedGenre={selectedGenre}
+            selectedSort={selectedSort}
           />
         </div>
       </main>
