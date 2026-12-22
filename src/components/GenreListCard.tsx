@@ -1,24 +1,17 @@
 import type { Genre } from "../types/gameListType";
 
 interface GenreCardProps {
-  resetPage: (id: number) => void;
   genre: Genre;
   isSelected: boolean;
   onSelect: (id: number) => void;
 }
 
-function GenreListCard({
-  genre,
-  isSelected,
-  onSelect,
-  resetPage,
-}: GenreCardProps) {
+function GenreListCard({ genre, isSelected, onSelect }: GenreCardProps) {
   return (
     <button
       type="button"
       disabled={isSelected}
       onClick={() => {
-        resetPage(genre.id);
         onSelect(genre.id);
       }}
       className={`w-full flex items-center gap-3 p-2 rounded-lg

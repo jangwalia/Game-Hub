@@ -1,30 +1,20 @@
 import useGames from "../hooks/useGames";
 import GameCard from "./GameCard";
 import LoadingSkeleton from "./LoadingSkeleton";
+import type { GameQuery } from "../types/gameListType";
 
 interface GameListProps {
-  selectedPlatform: number | null;
-  selectedGenre: number | null;
-  page: number;
   onSelectPage: (page: number) => void;
-  selectedSort: string;
-  searchGame: string;
+  gameQuery: GameQuery;
 }
 
-function GamesList({
-  selectedGenre,
-  page,
-  onSelectPage,
-  selectedPlatform,
-  selectedSort,
-  searchGame,
-}: GameListProps) {
+function GamesList({ onSelectPage, gameQuery }: GameListProps) {
   const { gameData, error, loading, totalPages } = useGames(
-    page,
-    selectedGenre,
-    selectedPlatform,
-    selectedSort,
-    searchGame,
+    gameQuery.page,
+    gameQuery.genreId,
+    gameQuery.platform,
+    gameQuery.sortOrder,
+    gameQuery.searchText,
   );
 
   return (
@@ -44,8 +34,8 @@ function GamesList({
 
       <div className="flex justify-center items-center gap-4 my-6">
         <button
-          disabled={page === 1 || loading}
-          onClick={() => onSelectPage(page - 1)}
+          disabled={gameQuery.page === 1 || loading}
+          onClick={() => onSelectPage(gameQuery.page - 1)}
           className="bg-card border border-border rounded-lg
                      px-4 py-2 cursor-pointer
                      disabled:opacity-40 disabled:cursor-not-allowed"
@@ -54,12 +44,12 @@ function GamesList({
         </button>
 
         <span>
-          Page {page} of {totalPages}
+          Page {gameQuery.page} of {totalPages}
         </span>
 
         <button
-          disabled={page >= totalPages || loading}
-          onClick={() => onSelectPage(page + 1)}
+          disabled={gameQuery.page >= totalPages || loading}
+          onClick={() => onSelectPage(gameQuery.page + 1)}
           className="bg-card border border-border rounded-lg
                      px-4 py-2 cursor-pointer
                      disabled:opacity-40 disabled:cursor-not-allowed"

@@ -15,13 +15,6 @@ function App() {
     sortOrder: "",
     searchText: "",
   });
-  const handleGenreSelect = (id: number) => {
-    setGameQuery((prev) => ({
-      ...prev,
-      genreId: id,
-      page: 1,
-    }));
-  };
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
@@ -79,7 +72,6 @@ function App() {
       />
       <main className="flex p-4 flex-row justify-between">
         <GenreList
-          resetPage={handleGenreSelect}
           selectedGenre={gameQuery.genreId}
           onSelectedGenre={handleGenreChange}
         />
@@ -94,14 +86,7 @@ function App() {
               onSortChange={handleSortChange}
             />
           </div>
-          <GamesList
-            selectedPlatform={gameQuery.platform}
-            page={gameQuery.page}
-            onSelectPage={handlePageChange}
-            selectedGenre={gameQuery.genreId}
-            selectedSort={gameQuery.sortOrder}
-            searchGame={gameQuery.searchText}
-          />
+          <GamesList gameQuery={gameQuery} onSelectPage={handlePageChange} />
         </div>
       </main>
     </>
