@@ -8,6 +8,7 @@ interface GameListProps {
   page: number;
   onSelectPage: (page: number) => void;
   selectedSort: string;
+  searchGame: string;
 }
 
 function GamesList({
@@ -16,12 +17,14 @@ function GamesList({
   onSelectPage,
   selectedPlatform,
   selectedSort,
+  searchGame,
 }: GameListProps) {
   const { gameData, error, loading, totalPages } = useGames(
     page,
     selectedGenre,
     selectedPlatform,
     selectedSort,
+    searchGame,
   );
 
   return (

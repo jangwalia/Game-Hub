@@ -8,6 +8,7 @@ function useGames(
   genreId: number | null,
   platformId: number | null,
   selectedSort: string,
+  searchGame: string,
 ) {
   const [gameData, setGameData] = useState<Game[]>([]);
   const [error, setError] = useState();
@@ -26,6 +27,7 @@ function useGames(
           genres: genreId ?? undefined,
           parent_platforms: platformId,
           ordering: selectedSort || undefined,
+          search: searchGame || undefined,
         },
       })
       .then((res) => {
@@ -38,7 +40,7 @@ function useGames(
         setLoading(false);
         setError(err.message);
       });
-  }, [pageNumber, genreId, platformId, selectedSort]);
+  }, [pageNumber, genreId, platformId, selectedSort, searchGame]);
 
   const totalPages = Math.ceil(totalCount / 20);
   return { gameData, error, loading, totalPages };

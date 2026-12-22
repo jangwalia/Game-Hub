@@ -1,6 +1,11 @@
 import { Search } from "lucide-react";
 
-function SearchInput() {
+interface NavbarProps {
+  search: string;
+  onSearchChange: (item: string) => void;
+}
+
+function SearchInput({ search, onSearchChange }: NavbarProps) {
   return (
     <div className="relative basis-2/3">
       <Search
@@ -10,6 +15,8 @@ function SearchInput() {
       />
 
       <input
+        value={search}
+        onChange={(event) => onSearchChange(event.target.value)}
         type="text"
         placeholder="Search products..."
         className="w-full border border-gray-300 

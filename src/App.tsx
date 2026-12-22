@@ -13,6 +13,7 @@ function App() {
   const [selectedGenre, setSelectedGenre] = useState<number | null>(null);
   const [selectedPlatform, setSelectedPlatform] = useState<number | null>(null);
   const [selectedSort, setSelectSort] = useState("");
+  const [search, setSearch] = useState("");
   const handleGenreSelect = (id: number) => {
     setSelectedGenre(id);
     setPage(1);
@@ -20,7 +21,12 @@ function App() {
 
   return (
     <>
-      <Navbar dark={isDark} toggleTheme={() => setIsDark((prev) => !prev)} />
+      <Navbar
+        search={search}
+        onSearchChange={setSearch}
+        dark={isDark}
+        toggleTheme={() => setIsDark((prev) => !prev)}
+      />
       <main className="flex p-4 flex-row justify-between">
         <GenreList
           resetPage={handleGenreSelect}
@@ -44,6 +50,7 @@ function App() {
             onSelectPage={setPage}
             selectedGenre={selectedGenre}
             selectedSort={selectedSort}
+            searchGame={search}
           />
         </div>
       </main>
