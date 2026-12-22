@@ -36,7 +36,8 @@ function useGames(gameQuery: GameQuery) {
         setLoading(false);
         setError(err.message);
       });
-  }, [page, genreId, platform, sortOrder, searchText]);
+    return () => controller.abort();
+  }, [gameQuery]);
 
   const totalPages = Math.ceil(totalCount / 20);
   return { gameData, error, loading, totalPages };
