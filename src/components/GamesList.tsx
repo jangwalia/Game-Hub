@@ -9,13 +9,7 @@ interface GameListProps {
 }
 
 function GamesList({ onSelectPage, gameQuery }: GameListProps) {
-  const { gameData, error, loading, totalPages } = useGames(
-    gameQuery.page,
-    gameQuery.genreId,
-    gameQuery.platform,
-    gameQuery.sortOrder,
-    gameQuery.searchText,
-  );
+  const { gameData, error, loading, totalPages } = useGames(gameQuery);
 
   return (
     <div>

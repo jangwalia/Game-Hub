@@ -2,18 +2,14 @@ import { useState, useEffect } from "react";
 import apiClient from "../services/api-client";
 import type { Game, GameListResponse } from "../types/gameListType";
 import { CanceledError } from "axios";
+import type { GameQuery } from "../types/gameListType";
 
-function useGames(
-  pageNumber: number,
-  genreId: number | null,
-  platformId: number | null,
-  selectedSort: string,
-  searchGame: string,
-) {
+function useGames(gameQuery: GameQuery) {
   const [gameData, setGameData] = useState<Game[]>([]);
   const [error, setError] = useState();
   const [loading, setLoading] = useState(false);
   const [totalCount, setTotalCount] = useState(0);
+  const { page, platform, genreId, searchText, sortOrder } = gameQuery;
   const PAGE_SIZE = 20;
   useEffect(() => {
     setLoading(true);
@@ -22,12 +18,12 @@ function useGames(
       .get<GameListResponse>("/games", {
         signal: controller.signal,
         params: {
-          page: pageNumber,
+          page: page,
           page_size: PAGE_SIZE,
           genres: genreId ?? undefined,
-          parent_platforms: platformId,
-          ordering: selectedSort || undefined,
-          search: searchGame || undefined,
+          parent_platforms: platform,
+          ordering: sortOrder || undefined,
+          search: searchText || undefined,
         },
       })
       .then((res) => {
@@ -40,7 +36,7 @@ function useGames(
         setLoading(false);
         setError(err.message);
       });
-  }, [pageNumber, genreId, platformId, selectedSort, searchGame]);
+  }, [page, genreId, platform, sortOrder, searchText]);
 
   const totalPages = Math.ceil(totalCount / 20);
   return { gameData, error, loading, totalPages };
