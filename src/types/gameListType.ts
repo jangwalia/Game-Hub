@@ -39,3 +39,11 @@ export interface PlatformListResponse {
   previous: string | null;
   results: Platform[];
 }
+
+export interface GameQuery {
+  page: number;
+  genreId: number | null;
+  platform: number | null;
+  sortOrder: string;
+  searchText: string;
+}
