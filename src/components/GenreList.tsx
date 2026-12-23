@@ -8,11 +8,11 @@ interface GenreListProps {
 }
 
 function GenreList({ selectedGenre, onSelectedGenre }: GenreListProps) {
-  const { genreData, error, loading } = useGenre();
+  const { data: genreData = [], error, isLoading: loading } = useGenre();
   return (
     <div className="hidden md:block md:w-35%">
       <h1 className="text-4xl">Genres</h1>
-      {error && <p className="text-red-500">{error}</p>}
+      {error && <p className="text-red-500">{error.message}</p>}
       <div className="mt-4">
         {loading
           ? Array.from({ length: 10 }, (_, index) => (

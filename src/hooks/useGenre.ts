@@ -1,32 +1,20 @@
-import { useState, useEffect } from "react";
-import type { GenereListResponse, Genre } from "../types/gameListType";
+import type { GenreListResponse, Genre } from "../types/gameListType";
 import apiClient from "../services/api-client";
-import { CanceledError } from "axios";
+
+import { useQuery } from "@tanstack/react-query";
 
 function useGenre() {
-  const [genreData, setGenreData] = useState<Genre[]>([]);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    setLoading(true);
-    const controller = new AbortController();
-    apiClient
-      .get<GenereListResponse>("/genres", {
-        signal: controller.signal,
-      })
-      .then((res) => {
-        setLoading(false);
-        setGenreData(res.data.results);
-      })
-      .catch((err) => {
-        if (err instanceof CanceledError) return;
-        setLoading(false);
-        setError(err.message);
-      });
-    return () => controller.abort();
-  }, []);
-  return { genreData, error, loading };
+  return useQuery({
+    queryKey: ["genre"],
+    queryFn: ({ signal }) =>
+      apiClient
+        .get<GenreListResponse>("/genres", {
+          signal,
+        })
+        .then((res) => res.data.results),
+    staleTime: 24 * 60 * 60 * 1000,
+    gcTime: 24 * 60 * 60 * 1000,
+  });
 }
 
 export default useGenre;

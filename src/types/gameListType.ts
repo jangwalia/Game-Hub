@@ -23,7 +23,7 @@ export interface GameListResponse {
   results: Game[];
 }
 
-export interface GenereListResponse {
+export interface GenreListResponse {
   count: number;
   results: Genre[];
 }
