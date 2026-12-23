@@ -9,9 +9,9 @@ function PlatformSelector({
   selectedPlatform,
   onPlatformChange,
 }: PlatformProps) {
-  const { platforms, error, loading } = usePlatforms();
+  const { data: platforms = [], error, isLoading: loading } = usePlatforms();
 
-  if (error) return <p className="text-red-500">{error}</p>;
+  if (error) return <p className="text-red-500">{error.message}</p>;
 
   return (
     <select

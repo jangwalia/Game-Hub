@@ -1,4 +1,4 @@
-import type { GenreListResponse, Genre } from "../types/gameListType";
+import type { GenreListResponse } from "../types/gameListType";
 import apiClient from "../services/api-client";
 
 import { useQuery } from "@tanstack/react-query";
