@@ -2,6 +2,7 @@ import useGames from "../hooks/useGames";
 import GameCard from "./GameCard";
 import LoadingSkeleton from "./LoadingSkeleton";
 import type { GameQuery } from "../types/gameListType";
+import ErrorMessage from "./ErrorMessage";
 
 interface GameListProps {
   onSelectPage: (page: number) => void;
@@ -9,16 +10,18 @@ interface GameListProps {
 }
 
 function GamesList({ onSelectPage, gameQuery }: GameListProps) {
-  const { gameData, error, loading, totalPages } = useGames(gameQuery);
+  const { gameData, error, loading, totalPages, retry } = useGames(gameQuery);
 
   return (
     <div>
-      {error && <p className="text-red-500">{error}</p>}
-      <h1 className="text-4xl">Games</h1>
+      <h1 className="text-4xl mt-4">Games</h1>
       <div
         className="w-60% mt-4 grid grid-cols-1 sm:grid-cols-2
                    lg:grid-cols-3 xl:grid-cols-4 gap-6"
       >
+        {error && (
+          <ErrorMessage onRetry={retry} message="Unable to load games." />
+        )}
         {loading
           ? Array.from({ length: 20 }, (_, index) => (
               <LoadingSkeleton key={index} />

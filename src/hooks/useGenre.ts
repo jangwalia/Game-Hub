@@ -5,8 +5,8 @@ import { CanceledError } from "axios";
 
 function useGenre() {
   const [genreData, setGenreData] = useState<Genre[]>([]);
-  const [error, setError] = useState();
-  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     setLoading(true);
@@ -24,6 +24,7 @@ function useGenre() {
         setLoading(false);
         setError(err.message);
       });
+    return () => controller.abort();
   }, []);
   return { genreData, error, loading };
 }
