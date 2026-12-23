@@ -10,8 +10,14 @@ interface GameListProps {
 }
 
 function GamesList({ onSelectPage, gameQuery }: GameListProps) {
-  const { gameData, error, loading, totalPages, retry } = useGames(gameQuery);
-
+  const {
+    data,
+    error,
+    isLoading: loading,
+    refetch: retry,
+  } = useGames(gameQuery);
+  const gameData = data?.results ?? [];
+  const totalPages = Math.ceil((data?.count ?? 0) / 20);
   return (
     <div>
       <h1 className="text-4xl mt-4">Games</h1>
